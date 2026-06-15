@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: scentient-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./app:/app/app
+      - /home/team/shared/ai-engine:/app/ai-engine
+    environment:
+      - DATABASE_URL=sqlite:///./data/scentient.db
+      - DEBUG=true
+      - SECRET_KEY=change-me-in-production-scentient-2024
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
