@@ -6,6 +6,7 @@ dist/
 build/
 venv/
 .env
+.env.local
 
 # Database
 *.db
@@ -27,3 +28,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Render
+tmp/

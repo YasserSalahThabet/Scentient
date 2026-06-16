@@ -10,8 +10,6 @@ services:
       - "8000:8000"
     volumes:
       - ./data:/app/data
-      - ./app:/app/app
-      - /home/team/shared/ai-engine:/app/ai-engine
     environment:
       - DATABASE_URL=sqlite:///./data/scentient.db
       - DEBUG=true
